@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation | Sumayya & Faruq</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Great+Vibes&family=Montserrat:wght@300;400&family=Amiri&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-gold: #b76e79;
+            --cream: #fffaf0;
+            --dark-gold: #916a4d;
+            --text-color: #4a4a4a;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow-x: hidden;
+            background-color: var(--cream);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+        }
+
+        /* --- Curtain Animation --- */
+        .curtain-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+            display: flex;
+            cursor: pointer;
+            transition: visibility 0s 1.5s;
+        }
+
+        .curtain {
+            width: 50%;
+            height: 100%;
+            background: #800020; /* Deep Maroon/Burgundy */
+            background-image: repeating-linear-gradient(to right, #800020, #800020 10px, #a52a2a 12px);
+            transition: transform 1.5s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .left-curtain { transform: translateX(0); border-right: 2px solid var(--rose-gold); }
+        .right-curtain { transform: translateX(0); border-left: 2px solid var(--rose-gold); }
+
+        .curtain-container.open .left-curtain { transform: translateX(-100%); }
+        .curtain-container.open .right-curtain { transform: translateX(100%); }
+        .curtain-container.open { visibility: hidden; }
+
+        .click-hint {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: gold;
+            font-family: 'Cinzel Decorative', serif;
+            text-align: center;
+            z-index: 1001;
+            pointer-events: none;
+        }
+
+        /* --- Card Styling --- */
+        .card-wrapper {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 40px 20px;
+            background: white;
+            border: 15px solid transparent;
+            border-image: url('https://www.transparenttextures.com/patterns/gold-dust.png') 30 round;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            text-align: center;
+            background-image: linear-gradient(rgba(255, 250, 240, 0.9), rgba(255, 250, 240, 0.9)), 
+                              url('https://www.transparenttextures.com/patterns/floral-paper.png');
+        }
+
+        /* Floral Accents */
+        .floral-corner {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.8;
+        }
+        .top-left { top: -10px; left: -10px; border-top: 5px solid var(--rose-gold); border-left: 5px solid var(--rose-gold); }
+        .bottom-right { bottom: -10px; right: -10px; border-bottom: 5px solid var(--rose-gold); border-right: 5px solid var(--rose-gold); }
+
+        /* Typography Animations */
+        .animate-text {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease-out;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .arabic {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            color: var(--dark-gold);
+            margin-bottom: 10px;
+        }
+
+        h1, h2 {
+            font-family: 'Great Vibes', cursive;
+            color: var(--rose-gold);
+            margin: 10px 0;
+        }
+
+        .names {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: var(--dark-gold);
+            font-family: 'Cinzel Decorative', serif;
+        }
+
+        .section-box {
+            margin: 25px 0;
+            padding: 15px;
+            border: 1px dashed var(--rose-gold);
+            background: rgba(183, 110, 121, 0.05);
+        }
+
+        .map-link {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 5px 15px;
+            background: var(--rose-gold);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .map-link:hover { background: var(--dark-gold); }
+
+        .regards { font-size: 0.9rem; line-height: 1.6; color: #555; }
+    </style>
+</head>
+<body>
+
+    <div class="curtain-container" id="curtain" onclick="openCurtain()">
+        <div class="click-hint">
+            <p>Tap to Open Invitation</p>
+            <div style="font-size: 3rem;">❀</div>
+        </div>
+        <div class="curtain left-curtain"></div>
+        <div class="curtain right-curtain"></div>
+    </div>
+
+    <div class="card-wrapper">
+        <div class="floral-corner top-left"></div>
+        <div class="floral-corner bottom-right"></div>
+
+        <div class="animate-text arabic">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+        
+        <p class="animate-text">With the Blessings of Allah (SWT) we cordially invite you to grace the Wedding Ceremony of our beloved daughter</p>
+        
+        <p class="animate-text" style="font-style: italic;">
+            By the infinite mercy and blessings of Allah (SWT) and in revered remembrance of <br>
+            <strong>Late. Janab Allahbaksh Sahab</strong>
+        </p>
+
+        <h3 class="animate-text">Mrs. & Mr. Sabjalli Sahab</h3>
+        <p class="animate-text">Invite you to grace the sacred union of</p>
+
+        <div class="names animate-text">Sumayya Anjum</div>
+        <p class="animate-text" style="font-family: 'Great Vibes', cursive; font-size: 1.5rem;">With</p>
+        <div class="names animate-text">Faruq Ahamed</div>
+
+        <p class="animate-text">
+            S/o Late. Janab Farid Miya (Retd. SI., CISF)<br>
+            <small>Ministry of Home Affairs, Govt of India</small>
+        </p>
+
+        <hr style="width: 50%; border: 0; border-top: 1px solid var(--rose-gold); margin: 30px auto;">
+
+        <div class="section-box animate-text">
+            <strong>JODE</strong><br>
+            Wednesday 6th May 2026 at 8:30 PM<br>
+            VENUE: S.S. MATWALE PALACE, MANVI<br>
+            <a href="https://maps.app.goo.gl/KopotqXiuJ7Khpri7" class="map-link">📍 View Location</a>
+        </div>
+
+        <div class="section-box animate-text">
+            <strong>INSHA ALLAH NIKAH</strong><br>
+            Thursday 7th May 2026 (19th Zillqaad 1447 Hijri)<br>
+            At: 11:30 AM (Lunch: After Nikah)<br>
+            VENUE: S.S. MATWALE PALACE, MANVI-584123<br>
+            <a href="https://maps.app.goo.gl/KopotqXiuJ7Khpri7" class="map-link">📍 View Location</a>
+        </div>
+
+        <div class="section-box animate-text">
+            <strong>DAWAT-E-VALIMA</strong><br>
+            Saturday 9th May 2026 at 1:00 PM<br>
+            VENUE: I CONVENTION A/C., Ameenpur, Hyderabad<br>
+            <a href="https://maps.app.goo.gl/XgLqgXGWdKqr2YH26" class="map-link">📍 View Location</a>
+        </div>
+
+        <div class="regards animate-text">
+            <h4 style="color: var(--rose-gold);">WITH WARM REGARDS FROM</h4>
+            Janab Rajawali Sahab • Janab Murtuja Sahab • Janab Chand Pasha<br>
+            and Family Members & Esteemed Relatives
+        </div>
+    </div>
+
+    <script>
+        function openCurtain() {
+            document.getElementById('curtain').classList.add('open');
+            
+            // Trigger text animations after curtains start opening
+            setTimeout(() => {
+                const elements = document.querySelectorAll('.animate-text');
+                elements.forEach((el, index) => {
+                    setTimeout(() => {
+                        el.classList.add('show');
+                    }, index * 200); // Staggered delay
+                });
+            }, 500);
+        }
+    </script>
+</body>
+</html>
